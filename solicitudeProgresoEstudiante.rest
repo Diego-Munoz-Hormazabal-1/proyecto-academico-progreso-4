@@ -7,7 +7,7 @@ POST http://localhost:5003/progresos
 Content-Type: application/json
 
 {
-  "idUsuario": 19,
+  "idUsuario": 23,
   "progresoEstudiante": "45.5",
   "evaluacion": "EN_PROGRESO"
 }

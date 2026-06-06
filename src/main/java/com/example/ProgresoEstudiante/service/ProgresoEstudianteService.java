@@ -25,31 +25,30 @@ public class ProgresoEstudianteService {
     private WebClient usuarioWebClient;
 
     // ==========================================
-    // 1. AGREGAR PROGRESO (POST)
-    // ==========================================
-    public ProgresoEstudiante agregarProgreso(AgregarProgresoEstudiante nuevoProgreso) {
-        // Validación externa mediante WebClient
-        try {
-            usuarioWebClient.get()
-                    .uri("/usuarios/{idUsuario}", nuevoProgreso.getIdUsuario())
-                    .retrieve()
-                    .bodyToMono(Object.class)
-                    .block();
-        } catch (Exception e) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Error al conectar con el servicio de usuarios o el alumno no existe.");
-        }
-
-        // Mapeo manual a la Entidad
-        ProgresoEstudiante progreso = new ProgresoEstudiante();
-        progreso.setIdUsuario(nuevoProgreso.getIdUsuario());
-        
-        // Conversión de String a Double para porcentaje_avance
-        progreso.setPorcentajeAvance(Double.valueOf(nuevoProgreso.getProgresoEstudiante()));
-        progreso.setEstado(nuevoProgreso.getEvaluacion());
-
-        return repository.save(progreso);
+// 1. AGREGAR PROGRESO (POST)
+// ==========================================
+public ProgresoEstudiante agregarProgreso(AgregarProgresoEstudiante nuevoProgreso) {
+    // Validación externa mediante WebClient
+    try {
+        usuarioWebClient.get()
+                .uri("/usuarios/{idUsuario}", nuevoProgreso.getIdUsuario())
+                .retrieve()
+                .bodyToMono(Object.class)
+                .block();
+    } catch (Exception e) {
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Error al conectar con el servicio de usuarios o el alumno no existe.");
     }
 
+    // Mapeo manual a la Entidad
+    ProgresoEstudiante progreso = new ProgresoEstudiante();
+    progreso.setIdUsuario(nuevoProgreso.getIdUsuario());
+    
+    // Asignación directa sin conversiones molestas
+    progreso.setPorcentajeAvance(nuevoProgreso.getProgresoEstudiante()); 
+    progreso.setEstado(nuevoProgreso.getEvaluacion());
+
+    return repository.save(progreso);
+}
     // ==========================================
     // 2. ACTUALIZAR PROGRESO (PUT)
     // ==========================================
